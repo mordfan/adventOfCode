@@ -48,12 +48,13 @@ def rearrange_program(program: str) -> str:
             occurrences = counter.pop(current_char)
             new_program += current_char * occurrences
 
+        if not counter:
+            break
+
         for c in HIERARCHY[current_char]:
             if c in counter.keys():
                 current_char = c
                 break
-        else:
-            break
 
     return new_program
 
