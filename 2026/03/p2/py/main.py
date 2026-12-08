@@ -18,7 +18,7 @@ def count_squares(file_name: str) -> int:
     score: int = 0
     As = [(x, y) for y, xs in rows.items() for x in xs if x < (width - 1) and y < (height - 1)]
     for (Ax, Ay) in As:
-        Bs = [(x, y, x - Ax, y - Ay) for y, xs in rows.items() for x in xs if x > Ax and y >= Ay and Ax >= ((x - (y - Ay)) - (x - Ax)) >= 0 and Ay < (x - Ax + Ay) < height]
+        Bs = [(x, y, x - Ax, y - Ay) for y, xs in rows.items() for x in xs if x > Ax and y >= Ay and Ax >= ((x - (y - Ay)) - (x - Ax)) >= 0 and Ay < (x - Ax + Ay) < height and 0 <= (x - (y - Ay)) <= x and y < (y + x - Ax) < height]
         for (Bx, By, deltaX, deltaY) in Bs:
             Cx = Bx - deltaY
             Cy = By + deltaX
